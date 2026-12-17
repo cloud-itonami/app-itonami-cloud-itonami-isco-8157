@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LaundryPlantSchedule } from './LaundryPlantSchedule.js';
-import type { LaundryBatchTask } from './LaundryBatchTask.js';
+import type { Isco8157ConceptNode } from './Isco8157ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LaundryCrewMember {
+export namespace Isco8157CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'batchTaskId'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewMemberId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hireDate'
-    | 'iscoCode'
-    | 'operatorName'
-    | 'scheduleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedSchedules: $SingleLinkAccessor<LaundryPlantSchedule>;
-    readonly ownedBatchTasks: $SingleLinkAccessor<LaundryBatchTask>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8157ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchTaskId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchTaskId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationLevel'
-     */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +58,9 @@ export namespace LaundryCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'CrewMemberId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewMemberId: $PropType['string'];
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -90,27 +82,33 @@ export namespace LaundryCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'HireDate'
+     *   display name: 'MappingRelation'
      */
-    readonly hireDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scheduleId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace LaundryCrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LaundryCrewMember, LaundryCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8157CrosswalkEdge, Isco8157CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaundryCrewMember.Props = keyof LaundryCrewMember.Props,
-  > = $Osdk.Instance<LaundryCrewMember, OPTIONS, K>;
+    K extends keyof Isco8157CrosswalkEdge.Props = keyof Isco8157CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8157CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaundryCrewMember.Props = keyof LaundryCrewMember.Props,
+    K extends keyof Isco8157CrosswalkEdge.Props = keyof Isco8157CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LaundryCrewMember extends $ObjectTypeDefinition {
+export interface Isco8157CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LaundryCrewMember';
-  primaryKeyApiName: 'crewMemberId';
+  apiName: 'Isco8157CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LaundryCrewMember.ObjectSet;
-    props: LaundryCrewMember.Props;
-    linksType: LaundryCrewMember.Links;
-    strictProps: LaundryCrewMember.StrictProps;
-    requiredProps: 'crewMemberId';
-    apiName: 'LaundryCrewMember';
-    description: 'An individual operator (ISCO-08 8157) assigned to a laundry plant, holding identity and qualification records.';
-    displayName: 'Laundry Crew Member';
+    objectSet: Isco8157CrosswalkEdge.ObjectSet;
+    props: Isco8157CrosswalkEdge.Props;
+    linksType: Isco8157CrosswalkEdge.Links;
+    strictProps: Isco8157CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8157CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8157 concepts to external registries.';
+    displayName: 'ISCO-8157 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,30 @@ export interface LaundryCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSchedules: $ObjectMetadata.Link<LaundryPlantSchedule, false>;
-      ownedBatchTasks: $ObjectMetadata.Link<LaundryBatchTask, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8157ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewMemberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchTaskId'
+       *   display name: 'ConceptNodeId'
        */
-      batchTaskId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationLevel'
-       */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +193,9 @@ export interface LaundryCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewMemberId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewMemberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +217,33 @@ export interface LaundryCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HireDate'
+       *   display name: 'MappingRelation'
        */
-      hireDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'TargetConceptCode'
        */
-      scheduleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface LaundryCrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LaundryCrewMember';
+    rid: 'ri.Isco8157CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'crewMemberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LaundryCrewMember = {
+export const Isco8157CrosswalkEdge = {
   type: 'object',
-  apiName: 'LaundryCrewMember',
+  apiName: 'Isco8157CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewMemberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LaundryCrewMember',
+    rid: 'ri.Isco8157CrosswalkEdge',
   },
-} satisfies LaundryCrewMember & { internalDoNotUseMetadata: { rid: string } } as LaundryCrewMember;
+} satisfies Isco8157CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8157CrosswalkEdge;

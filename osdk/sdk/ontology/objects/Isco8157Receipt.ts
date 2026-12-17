@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LaundryCrewMember } from './LaundryCrewMember.js';
-import type { LaundryBatchTask } from './LaundryBatchTask.js';
-import type { SupplyCoordinationRecord } from './SupplyCoordinationRecord.js';
+import type { Isco8157SchemeEntry } from './Isco8157SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LaundryPlantSchedule {
+export namespace Isco8157Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'plantName'
-    | 'scheduleId'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'supplyRecordId'
-    | 'throughputTarget'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batchTasks: LaundryBatchTask.ObjectSet;
-    readonly crewMembers: LaundryCrewMember.ObjectSet;
-    readonly parentSupplyRecord: $SingleLinkAccessor<SupplyCoordinationRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8157SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,45 +70,39 @@ export namespace LaundryPlantSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlantName'
+     *   display name: 'ReceiptId'
      */
-    readonly plantName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RootCid'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyRecordId'
+     *   display name: 'StorageBackend'
      */
-    readonly supplyRecordId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ThroughputTarget'
-     */
-    readonly throughputTarget: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace LaundryPlantSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LaundryPlantSchedule, LaundryPlantSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8157Receipt, Isco8157Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaundryPlantSchedule.Props = keyof LaundryPlantSchedule.Props,
-  > = $Osdk.Instance<LaundryPlantSchedule, OPTIONS, K>;
+    K extends keyof Isco8157Receipt.Props = keyof Isco8157Receipt.Props,
+  > = $Osdk.Instance<Isco8157Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LaundryPlantSchedule.Props = keyof LaundryPlantSchedule.Props,
+    K extends keyof Isco8157Receipt.Props = keyof Isco8157Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LaundryPlantSchedule extends $ObjectTypeDefinition {
+export interface Isco8157Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LaundryPlantSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isco8157Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LaundryPlantSchedule.ObjectSet;
-    props: LaundryPlantSchedule.Props;
-    linksType: LaundryPlantSchedule.Links;
-    strictProps: LaundryPlantSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'LaundryPlantSchedule';
-    description: 'A time-bound scheduling plan for a laundry plant covering machine allocation, crew assignment, and throughput targets.';
-    displayName: 'Laundry Plant Schedule';
+    objectSet: Isco8157Receipt.ObjectSet;
+    props: Isco8157Receipt.Props;
+    linksType: Isco8157Receipt.Links;
+    strictProps: Isco8157Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8157Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8157.';
+    displayName: 'ISCO-8157 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface LaundryPlantSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchTasks: $ObjectMetadata.Link<LaundryBatchTask, true>;
-      crewMembers: $ObjectMetadata.Link<LaundryCrewMember, true>;
-      parentSupplyRecord: $ObjectMetadata.Link<SupplyCoordinationRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8157SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,45 +205,39 @@ export interface LaundryPlantSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlantName'
+       *   display name: 'ReceiptId'
        */
-      plantName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RootCid'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'SchemeEntryId'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyRecordId'
+       *   display name: 'StorageBackend'
        */
-      supplyRecordId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ThroughputTarget'
-       */
-      throughputTarget: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface LaundryPlantSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LaundryPlantSchedule';
+    rid: 'ri.Isco8157Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LaundryPlantSchedule = {
+export const Isco8157Receipt = {
   type: 'object',
-  apiName: 'LaundryPlantSchedule',
+  apiName: 'Isco8157Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LaundryPlantSchedule',
+    rid: 'ri.Isco8157Receipt',
   },
-} satisfies LaundryPlantSchedule & { internalDoNotUseMetadata: { rid: string } } as LaundryPlantSchedule;
+} satisfies Isco8157Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8157Receipt;
